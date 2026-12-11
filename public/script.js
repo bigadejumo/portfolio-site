@@ -175,43 +175,7 @@ document.querySelectorAll("dialog").forEach((dialog) => {
     });
 });
 
-/* ---------- Contact form ---------- */
-const form = document.querySelector("#contact-form");
-const statusEl = document.querySelector("#form-status");
-
-if (form && statusEl) {
-    form.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        const data = new FormData(form);
-
-        // Formspree not set up yet: open the visitor's email app instead.
-        if (form.action.includes("YOUR_FORM_ID")) {
-            const body = `${data.get("message")}\n\n— ${data.get("name")} (${data.get("email")})`;
-            location.href = "mailto:adejumofaruq8@gmail.com?subject=" +
-                encodeURIComponent("Portfolio message from " + data.get("name")) +
-                "&body=" + encodeURIComponent(body);
-            return;
-        }
-
-        const button = form.querySelector("button[type='submit']");
-        button.disabled = true;
-        statusEl.textContent = "Sending…";
-        try {
-            const response = await fetch(form.action, {
-                method: "POST",
-                body: data,
-                headers: { Accept: "application/json" }
-            });
-            if (!response.ok) throw new Error("Request failed");
-            form.reset();
-            statusEl.textContent = "Message sent. Thank you, I’ll reply soon.";
-        } catch (error) {
-            statusEl.textContent = "The message didn’t send. Please email me directly instead.";
-        }
-        button.disabled = false;
-    });
-}
-/* ---------- Contact form ---------- */
+/* ---------- Contact form (sends to the backend at /api/contact) ---------- */
 const form = document.querySelector("#contact-form");
 const statusEl = document.querySelector("#form-status");
 
